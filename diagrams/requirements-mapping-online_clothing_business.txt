@@ -1,0 +1,33 @@
+# Requirements Mapping for Online Clothing Business
+
+This document shows how AWS services satisfy system requirements.
+
+## Requirement to AWS Service Mapping
+
+- FR1: Amazon Cognito, IAM, DynamoDB, Lambda, SageMaker, Comprehend
+- FR2: Lambda
+- FR3: Lambda
+- FR5: Athena, QuickSight, SageMaker, Comprehend
+- BR1: Auto Scaling, ELB
+- BR2: Multi-AZ, Route 53, WAF, Shield, VPC
+- BR3: Multi-AZ, Route 53
+- BR4: WAF, Shield, VPC
+- BR5: Multi-AZ, Route 53
+
+## AWS Service to Requirements Mapping
+
+- Amazon Cognito: FR1
+- Athena: FR5
+- Auto Scaling: BR1
+- Comprehend: FR1, FR5
+- DynamoDB: FR1
+- ELB: BR1
+- IAM: FR1
+- Lambda: FR1, FR2, FR3
+- Multi-AZ: BR2, BR3, BR5
+- QuickSight: FR5
+- Route 53: BR2, BR3, BR5
+- SageMaker: FR1, FR5
+- Shield: BR2, BR4
+- VPC: BR2, BR4
+- WAF: BR2, BR4

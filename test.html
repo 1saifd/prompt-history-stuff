@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .loading {
+            color: #666;
+            font-style: italic;
+        }
+        h3 {
+            color: #333;
+            margin-top: 20px;
+        }
+        p {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h2>API Response</h2>
+    <div id="output">Loading...</div>
+
+    <script>
+        fetch('http://localhost:5001/api/analyze')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                const output = document.getElementById('output');
+                output.innerHTML = `
+                    <h3>Risks:</h3>
+                    <p>${data.risks}</p>
+                    <h3>Use Cases:</h3>
+                    <p>${data.use_cases}</p>
+                    <h3>Recommendations:</h3>
+                    <p>${data.recommendations}</p>
+                    <h3>Stakeholders:</h3>
+                    <p>${data.stakeholders}</p>
+                `;
+            })
+            .catch(error => {
+                document.getElementById('output').innerHTML = 'Error: ' + error;
+            });
+    </script>
+</body>
+</html>

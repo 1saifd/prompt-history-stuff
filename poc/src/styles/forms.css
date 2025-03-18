@@ -1,0 +1,175 @@
+.input-form {
+  background: var(--neutral-100);
+  padding: 3rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(237, 228, 255, 0.15);
+  transition: all 0.3s ease;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1; /* Add this to ensure form is clickable */
+}
+
+.input-form::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--neutral-300) 0%, var(--neutral-400) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.input-form:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px rgb(0, 0, 0);
+}
+
+.input-form textarea {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--neutral-300);
+  border-radius: 6px;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  resize: vertical;
+  min-height: 180px;
+  transition: border-color 0.2s ease;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  position: relative; /* Add this */
+  z-index: 2; /* Add this to ensure textarea is above the form's ::before pseudo-element */
+}
+
+.input-form textarea:focus {
+  outline: none;
+  border-color: var(--primary-400);
+  background: var(--neutral-200);
+  box-shadow: 0 0 0 3px var(--primary-200);
+}
+
+.input-form button {
+  background: var(--primary-600);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  z-index: 2; /* Add this to ensure button is above the form's ::before pseudo-element */
+}
+
+.input-form button:hover {
+  background: var(--primary-700);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(252, 250, 255, 0.25);
+}
+
+.input-form button:active {
+  transform: translateY(1px);
+}
+
+.input-form button:disabled {
+  background: var(--neutral-400);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+@keyframes loading {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.input-form button:disabled::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  animation: loading 1.5s infinite;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  gap: 2rem;
+}
+
+.input-section {
+  width: 100%;
+}
+
+.output-section {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  background: var(--bg-primary);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--neutral-200);
+}
+
+.form-instructions {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.form-helper {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
+.button-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--neutral-200);
+  border-top: 2px solid var(--bg-secondary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
