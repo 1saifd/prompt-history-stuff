@@ -43,6 +43,23 @@ export const useAnalysis = () => {
     }
   };
 
+  const loadSavedAnalysis = async (savedAnalysis) => {
+    setLoading(true);
+    try {
+      if (savedAnalysis && typeof savedAnalysis === 'object') {
+        setAnalysis(savedAnalysis);
+        return savedAnalysis;
+      }
+      return null;
+    } catch (error) {
+      console.error('Error loading saved analysis:', error);
+      setError('Failed to load saved analysis');
+      return null;
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return {
     input,
     setInput,
@@ -50,6 +67,7 @@ export const useAnalysis = () => {
     analysis,
     loading,
     error,
-    handleSubmit
+    handleSubmit,
+    loadSavedAnalysis
   };
 };
