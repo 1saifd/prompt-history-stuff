@@ -85,7 +85,7 @@ function App() {
   } = useAnalysis();
   const [concept, setConcept] = useState('');
 
-  // Load saved chats from localStorage when the component mounts
+  // Load saved chats
   useEffect(() => {
     const storedChats = localStorage.getItem('savedChats');
     if (storedChats) {
@@ -97,15 +97,12 @@ function App() {
     setConcept(input);
   }, [input]);
 
-  // Function to handle starting a new chat
+  // Starting a new chat
   const handleNewChat = () => {
-    // Generate a new unique ID
     const newChatId = `chat-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
     setActiveChatId(newChatId);
-    
-    // Clear the current input and analysis
     setInput('');
-    setActiveTab(0); // Reset to the Analysis tab
+    setActiveTab(0); 
   };
 
   const handleClearChats = () => {
@@ -122,7 +119,7 @@ function App() {
     setInput('');
   };
 
-  // Function to handle selecting a saved chat
+  // Managing saved chats
   const handleSelectChat = async (chatId) => {
     setActiveChatId(chatId);
     
@@ -132,7 +129,6 @@ function App() {
       const selectedChat = savedChats.find(chat => chat.id === chatId);
       
       if (selectedChat) {
-        // Now load the actual content for this chat
         const chatContent = localStorage.getItem(`chat_content_${chatId}`);
         
         if (chatContent) {
@@ -148,7 +144,6 @@ function App() {
     }
   };
 
-  // Save the current chat content whenever input or analysis changes
   useEffect(() => {
     if (activeChatId && input) {
       const chatContent = {
@@ -158,7 +153,6 @@ function App() {
       
       localStorage.setItem(`chat_content_${activeChatId}`, JSON.stringify(chatContent));
       
-      // Update the chats list
       const updatedChats = [...savedChats];
       const preview = input.slice(0, 40) + (input.length > 40 ? '...' : '');
       const timestamp = new Date().toISOString();
@@ -180,30 +174,24 @@ function App() {
         });
       }
       
-      // Sort by last updated
       updatedChats.sort((a, b) => new Date(b.lastUpdated) - new Date(a.lastUpdated));
       
-      // Update both localStorage and state
       localStorage.setItem('savedChats', JSON.stringify(updatedChats));
       setSavedChats(updatedChats);
     }
   }, [input, analysis, activeChatId, savedChats]);
 
-  // Modified handleSubmit to capture the active chat ID
   const wrappedHandleSubmit = (e) => {
-    // If it's empty input, just generate a new chat ID 
     if (!input.trim()) {
       const newChatId = `chat-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
       setActiveChatId(newChatId);
     }
-    
-    // Call the original handleSubmit
+  
     handleSubmit(e);
   };
 
   return (
     <>
-      {/* Render Sidebar */}
       <Sidebar
         onNewChat={handleNewChat}
         onSelectChat={handleSelectChat}
@@ -212,7 +200,6 @@ function App() {
         chatsList={savedChats}
       />
       
-      {/* Main Content */}
       <div className={`main-content ${isSidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
         <div className="container">
           <header className="header">

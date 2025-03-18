@@ -130,13 +130,6 @@
     padding: 20px;
     font-style: italic;
   }
-  
-  /* Ensure sidebar buttons don't get browser focus styling */
-  .sidebar button:focus {
-    outline: none !important;
-    box-shadow: none !important;
-    border: none !important;
-  }
 
   .sidebar-actions {
     display: flex;
